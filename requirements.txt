@@ -1,0 +1,7 @@
+# Install PyTorch first with the command for your CUDA version from https://pytorch.org
+torch>=2.1
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+opencv-python-headless>=4.8
+tqdm>=4.65

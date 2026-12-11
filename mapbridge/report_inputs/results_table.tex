@@ -1,0 +1,28 @@
+\begin{tabular}{llrcccccc}
+\toprule
+Run & Method & NFE & IoU $\uparrow$ & Flicker (\%) $\downarrow$ & Diversity (\%) & Flicker/Div. $\downarrow$ & AUROC$_\sigma$ $\uparrow$ & ms/update \\
+\midrule
+main & scratch & 1 & 0.652 {\scriptsize$\pm$0.018} & 1.79 {\scriptsize$\pm$0.10} & 1.12 {\scriptsize$\pm$0.08} & 1.60 & 0.937 & 66 \\
+main & scratch & 2 & 0.653 {\scriptsize$\pm$0.018} & 2.81 {\scriptsize$\pm$0.15} & 2.33 {\scriptsize$\pm$0.14} & 1.21 & 0.894 & 114 \\
+main & scratch & 4 & 0.650 {\scriptsize$\pm$0.018} & 3.46 {\scriptsize$\pm$0.19} & 3.06 {\scriptsize$\pm$0.18} & 1.13 & 0.849 & 205 \\
+main & scratch & 8 & 0.648 {\scriptsize$\pm$0.018} & 4.27 {\scriptsize$\pm$0.24} & 3.93 {\scriptsize$\pm$0.23} & 1.09 & 0.852 & 389 \\
+main & sdedit (0.3) & 4 & 0.438 {\scriptsize$\pm$0.020} & 0.33 {\scriptsize$\pm$0.01} & 4.58 {\scriptsize$\pm$0.26} & 0.07 & 0.835 & 206 \\
+main & sdedit (0.5) & 4 & 0.377 {\scriptsize$\pm$0.019} & 0.08 {\scriptsize$\pm$0.00} & 4.81 {\scriptsize$\pm$0.27} & 0.02 & 0.828 & 206 \\
+main & sdedit (0.7) & 4 & 0.358 {\scriptsize$\pm$0.018} & 0.01 {\scriptsize$\pm$0.00} & 4.87 {\scriptsize$\pm$0.28} & 0.00 & 0.829 & 207 \\
+main & bridge & 2 & 0.582 {\scriptsize$\pm$0.021} & 0.39 {\scriptsize$\pm$0.02} & 3.23 {\scriptsize$\pm$0.18} & 0.12 & 0.826 & 116 \\
+main & bridge & 4 & 0.605 {\scriptsize$\pm$0.021} & 0.51 {\scriptsize$\pm$0.02} & 2.91 {\scriptsize$\pm$0.16} & 0.17 & 0.749 & 209 \\
+main & bridge & 8 & 0.625 {\scriptsize$\pm$0.019} & 0.65 {\scriptsize$\pm$0.03} & 2.82 {\scriptsize$\pm$0.15} & 0.23 & 0.760 & 393 \\
+main & bridge\_sde (0.5) & 8 & 0.633 {\scriptsize$\pm$0.020} & 0.61 {\scriptsize$\pm$0.02} & 3.10 {\scriptsize$\pm$0.17} & 0.20 & 0.786 & 391 \\
+\midrule
+restart10 & bridge +restart 10 & 8 & 0.635 {\scriptsize$\pm$0.020} & 0.94 {\scriptsize$\pm$0.04} & 3.34 {\scriptsize$\pm$0.19} & 0.28 & 0.805 & 391 \\
+\midrule
+noft_bin & bridge & 4 & 0.571 {\scriptsize$\pm$0.022} & 0.40 {\scriptsize$\pm$0.01} & 3.52 {\scriptsize$\pm$0.20} & 0.11 & 0.791 & 208 \\
+noft_bin & bridge & 8 & 0.596 {\scriptsize$\pm$0.022} & 0.51 {\scriptsize$\pm$0.02} & 3.31 {\scriptsize$\pm$0.19} & 0.16 & 0.792 & 391 \\
+\midrule
+ft_nobin & bridge & 4 & 0.579 {\scriptsize$\pm$0.022} & 0.48 {\scriptsize$\pm$0.02} & 3.12 {\scriptsize$\pm$0.18} & 0.15 & 0.767 & 207 \\
+ft_nobin & bridge & 8 & 0.611 {\scriptsize$\pm$0.021} & 0.65 {\scriptsize$\pm$0.03} & 3.11 {\scriptsize$\pm$0.17} & 0.21 & 0.769 & 391 \\
+\midrule
+noft_nobin & bridge & 4 & 0.559 {\scriptsize$\pm$0.022} & 0.44 {\scriptsize$\pm$0.02} & 3.83 {\scriptsize$\pm$0.22} & 0.11 & 0.781 & 207 \\
+noft_nobin & bridge & 8 & 0.586 {\scriptsize$\pm$0.023} & 0.60 {\scriptsize$\pm$0.02} & 4.03 {\scriptsize$\pm$0.24} & 0.15 & 0.808 & 391 \\
+\bottomrule
+\end{tabular}

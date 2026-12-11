@@ -1,0 +1,35 @@
+{
+ "stage": "bridge",
+ "data": "data/train.npz",
+ "bank": "banks/base",
+ "init": "runs/base/ckpt.pt",
+ "out": "runs/bridge_bb",
+ "preset": "default",
+ "steps": 30000,
+ "batch": 32,
+ "lr": 0.0002,
+ "accum": 2,
+ "sigma": 1.0,
+ "schedule": "bb",
+ "max_gap": 8,
+ "p_noise": 0.2,
+ "known_weight": 0.1,
+ "ema": 0.999,
+ "workers": 4,
+ "log_every": 100,
+ "save_every": 2000,
+ "resume": true,
+ "seed": 0,
+ "ch": 64,
+ "mults": [
+  1,
+  2,
+  2,
+  4
+ ],
+ "n_res": 2,
+ "attn_res": [
+  16
+ ],
+ "img_size": 128
+}
