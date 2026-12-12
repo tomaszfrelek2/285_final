@@ -33,9 +33,6 @@ bash setup/download_houseexpo.sh                       # -> data/raw/json (35,12
 bash setup/smoke_test.sh                               # tiny end-to-end run, CPU is fine
 ```
 
-The smoke test runs every stage on a tiny model and a handful of houses. Its numbers are
-meaningless; it only proves the pipeline works on your machine.
-
 ## 2. Data
 
 ```bash
@@ -77,9 +74,7 @@ python scripts/train.py --stage bridge --bank banks/rollout --init runs/bridge_b
 ```
 
 **Noise schedule.** The bridge uses the Brownian-bridge schedule gamma(s) = sigma * sqrt(s(1-s))
-(`--schedule bb`, the default). The older schedule sigma * s(1-s) (`--schedule sq`) lets the network
-read the answer off its input when the source map is nearly binary, so the trained bridge just
-copies its previous map; keep `sq` only to evaluate old checkpoints. The schedule is saved in the
+(`--schedule bb`, the default). The schedule is saved in the
 checkpoint and read automatically by `evaluate.py` and `build_bank.py`; resuming keeps the
 schedule the run started with. Checkpoints store EMA weights.
 Useful flags: `--steps`, `--batch`, `--lr`, `--max_gap` (max scans between source and
@@ -101,9 +96,6 @@ method) and example rollouts. Method syntax is `name:NFE1,NFE2[@param]`, where t
 SDEdit start time or the bridge `kappa` (for `bb` bridges: share of fresh noise per step in
 [0, 1], 1 = ancestral sampling; for old `sq` bridges: SDE diffusion scale).
 
-Diagnostic flags: `--cold_from_base` starts bridge methods from a base-model sample, and
-`--restart_every R` resamples from scratch every R updates.
-Metrics are computed on still-unobserved cells:
 
 | metric | meaning |
 | --- | --- |
@@ -113,20 +105,4 @@ Metrics are computed on still-unobserved cells:
 | `diversity` | mean pairwise disagreement between hypotheses |
 | `auroc_std` | does per-cell std flag the cells the mean map gets wrong? |
 
-## Running on Google Colab (T4)
 
-Upload `map-bridge.zip` to `MyDrive/map-bridge-project/`, open `colab_t4.ipynb` in Colab,
-select a T4 GPU runtime and run the cells in order. The notebook keeps datasets, the sample
-bank and checkpoints on Google Drive; after a disconnect, rerun the setup cells and the
-training cell you were on (`--resume` continues from the last checkpoint). On GPUs older than
-Ampere (T4, V100) training automatically uses float16 with loss scaling instead of bfloat16.
-
-## Notes
-
-- First milestone: train the base model and look at its samples on validation houses
-  (e.g. `evaluate.py --methods scratch:32 --save_examples 5` without `--bridge`).
-  If the completions are poor, fix that before training the bridge.
-- `train.py --preset default` is an ~18M-parameter U-Net; on a single modern GPU expect
-  roughly hours, not days, per stage. Measure your own speed from the `s/it` log line.
-- The exploration test inside MapEx's planner is not included; plug the mean and
-  variance of the hypotheses into its frontier scoring if you get to it.
